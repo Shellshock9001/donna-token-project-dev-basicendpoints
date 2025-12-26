@@ -1,0 +1,35 @@
+include Automated setup scripts (PowerShell/Bash) and Setup completion sound notifications  Current status
+Sound file exists: scripts/sounds/setup_complete.wav (424 KB)
+Sound playback works: tested successfully
+How it works
+The setup scripts (setup.ps1 and setup.sh) play a sound when setup completes. Priority order:
+Custom sound: scripts/sounds/setup_complete.wav (highest priority)
+Downloaded notification sounds: scripts/sounds/notification.wav or notification.mp3
+System sounds: Windows system notification sounds
+Console beeps: final fallback
+To use custom sounds
+Place your sound file:
+Location: scripts/sounds/setup_complete.wav
+Format: WAV (recommended) or MP3
+The script will automatically detect and use it
+Test your sound:
+   .\scripts\test-sound.ps1
+Run setup:
+   .\scripts\setup.ps1
+The sound will play automatically when setup completes.
+Sound playback methods
+Windows (PowerShell):
+WAV files: System.Media.SoundPlayer
+MP3 files: Windows Media Player COM object
+Fallback: System sounds (Windows Notify.wav, chimes.wav, ding.wav)
+Linux/macOS (Bash):
+WAV files: paplay (PulseAudio), aplay (ALSA), or afplay (macOS)
+MP3 files: mpg123, mpg321, or afplay (macOS)
+Fallback: System sounds or terminal beeps
+Troubleshooting
+If sound doesn't play:
+Check file exists: Test-Path scripts\sounds\setup_complete.wav
+Test manually: Run .\scripts\test-sound.ps1
+Check volume: Ensure system volume is up
+Check format: Use WAV format for best compatibility
+Check permissions: Ensure the script can read the file
